@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ccmlits — le portail</title>
-<meta name="description" content="Portail des applications ccmlits.net : piano, synthétiseur, Logo 3D, astronomie et simulation à trois corps.">
+<meta name="description" content="Portail des applications ccmlits.net : piano, synthétiseur, timbre des instruments, Logo 3D, astronomie et simulation à trois corps.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%230b0d17'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23ffb347'/%3E%3Cellipse cx='16' cy='16' rx='12' ry='5' fill='none' stroke='%237aa2ff' stroke-width='1.6' transform='rotate(-25 16 16)'/%3E%3C/svg%3E">
 <style>
   :root {
@@ -65,7 +65,6 @@
     gap: 22px;
   }
   .card { grid-column: span 2; }
-  .card.wide { grid-column: span 3; }
 
   .card {
     --accent: #7aa2ff;
@@ -89,6 +88,7 @@
   .card:nth-child(3) { animation-delay: .19s; }
   .card:nth-child(4) { animation-delay: .26s; }
   .card:nth-child(5) { animation-delay: .33s; }
+  .card:nth-child(6) { animation-delay: .40s; }
   @keyframes rise { to { opacity: 1; transform: none; } }
 
   .card::before {
@@ -149,6 +149,7 @@
   /* Palettes par site */
   .piano   { --accent: #ffcf7a; --accent-2: #ff8a5c; }
   .synth   { --accent: #ff6b9a; --accent-2: #b48cff; }
+  .timbre  { --accent: #4fc3b5; --accent-2: #7aa2ff; }
   .logo    { --accent: #6ae4b2; --accent-2: #4fb6ff; }
   .univers { --accent: #7aa2ff; --accent-2: #b48cff; }
   .tri     { --accent: #ff9f5a; --accent-2: #ffd36a; }
@@ -161,13 +162,12 @@
 
   @media (max-width: 960px) {
     .grid { grid-template-columns: repeat(2, 1fr); }
-    .card, .card.wide { grid-column: span 1; }
-    .card:last-child { grid-column: span 2; }
+    .card { grid-column: span 1; }
   }
   @media (max-width: 620px) {
     .wrap { padding-top: 48px; }
     .grid { grid-template-columns: 1fr; }
-    .card, .card.wide, .card:last-child { grid-column: span 1; min-height: 0; }
+    .card { grid-column: span 1; min-height: 0; }
   }
   @media (prefers-reduced-motion: reduce) {
     .card { animation: none; opacity: 1; transform: none; }
@@ -182,11 +182,11 @@
   <header>
     <span class="mark"><span class="dot"></span>ccmlits.net</span>
     <h1>Musique, code<br>&amp; <em>cosmos</em></h1>
-    <p class="lede">Cinq applications à ouvrir dans le navigateur&nbsp;: jouer et comprendre la musique, dessiner avec du code, explorer l’univers et regarder trois soleils danser.</p>
+    <p class="lede">Six applications à ouvrir dans le navigateur&nbsp;: jouer et comprendre la musique, sculpter le son, dessiner avec du code, explorer l’univers et regarder trois soleils danser.</p>
   </header>
 
   <main class="grid">
-    <a class="card wide piano" href="https://mypianotool.ccmlits.net/">
+    <a class="card piano" href="https://mypianotool.ccmlits.net/">
       <div class="icon" aria-hidden="true">
         <svg viewBox="0 0 34 34" fill="none">
           <rect x="3" y="7" width="28" height="20" rx="3" stroke="#ffcf7a" stroke-width="1.8"/>
@@ -203,7 +203,7 @@
       <div class="go"><span class="url">mypianotool.ccmlits.net</span><span class="arrow">→</span></div>
     </a>
 
-    <a class="card wide synth" href="https://ccsynth.ccmlits.net/">
+    <a class="card synth" href="https://ccsynth.ccmlits.net/">
       <div class="icon" aria-hidden="true">
         <svg viewBox="0 0 34 34" fill="none">
           <path d="M3 17c2.5-9 5-9 7.5 0s5 9 7.5 0" stroke="#ff6b9a" stroke-width="2" stroke-linecap="round"/>
@@ -215,6 +215,20 @@
       <p>Un synthétiseur analogique à trois oscillateurs et un mode modulaire, directement dans le navigateur&nbsp;: filtres, enveloppes, LFO, presets et enregistrement.</p>
       <div class="chips"><span>3 VCO</span><span>VCF</span><span>LFO</span><span>Modulaire</span><span>MIDI</span></div>
       <div class="go"><span class="url">ccsynth.ccmlits.net</span><span class="arrow">→</span></div>
+    </a>
+
+    <a class="card timbre" href="https://timbre-explorer.ccmlits.net/">
+      <div class="icon" aria-hidden="true">
+        <svg viewBox="0 0 34 34" fill="none">
+          <path d="M4 29h26" stroke="#7aa2ff" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M7 27V7M12 27V13M17 27V17M22 27V11M27 27V20" stroke="#4fc3b5" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="tag">Sculpter le son</div>
+      <h2>Timbre Explorer</h2>
+      <p>Pourquoi une clarinette ne sonne pas comme une trompette&nbsp;? Décomposez le timbre d’un instrument en partiels, modifiez son enveloppe et son souffle, même hors ligne.</p>
+      <div class="chips"><span>Harmoniques</span><span>Enveloppe</span><span>Bruit</span><span>Hors ligne</span></div>
+      <div class="go"><span class="url">timbre-explorer.ccmlits.net</span><span class="arrow">→</span></div>
     </a>
 
     <a class="card logo" href="https://cclogo.ccmlits.net/">
